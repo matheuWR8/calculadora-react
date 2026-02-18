@@ -1,20 +1,88 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { cacheSignal, useState } from 'react';
+import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View, Image } from 'react-native';
+import styles from './style';
+import iconeCalculadora from './assets/calculadora.png';
+
+
 
 export default function App() {
+  const [valor1, setValor1] = useState(0);
+  const [valor2, setValor2  ] = useState(0);
+  const [resultado, setResultado] = useState(0);
+
+  function calcula() {
+
+    if (valor1 == "" || valor2 == "") {
+      Alert.alert("Preencha os campos.");
+      return;
+    }
+    let v1 = Number.parseFloat(valor1.replace(',','.'));
+    let v2 = Number.parseFloat(valor2.replace(',','.'));
+
+    setResultado(v1+v2);
+  }
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+
+      <Image source={iconeCalculadora} style={styles.imagem}/>
+
+      <Text style={styles.titulo}>ULTRA CALCULADORA 2000!!!!!</Text>
+
+      <Text style={styles.labelCampo}>Valor 1</Text>
+      <TextInput
+        onChangeText={setValor1}
+        style={styles.caixaTexto}
+        keyboardType='decimal-pad'
+      />
+
+      <Text style={[styles.labelCampo, styles.complementoCampo2]}>Valor 2</Text>
+      <TextInput
+        onChangeText={setValor2}
+        style={styles.caixaTexto}
+      />
+
+     <TouchableOpacity 
+      style={styles.botao}
+      onPress={calcula}
+     >
+      <Text status={styles.textoBotao}>Somar ➕</Text>
+     </TouchableOpacity>
+     <TouchableOpacity 
+      style={styles.botao}
+      onPress={calcula}
+     >
+      <Text status={styles.textoBotao}>Subtrair</Text>
+     </TouchableOpacity>
+     <TouchableOpacity 
+      style={styles.botao}
+      onPress={calcula}
+     >
+      <Text status={styles.textoBotao}>Multiplicar</Text>
+     </TouchableOpacity>
+     <TouchableOpacity 
+      style={styles.botao}
+      onPress={calcula}
+     >
+      <Text status={styles.textoBotao}>Dividir</Text>
+     </TouchableOpacity>
+
+     <Text style={styles.resultado}>
+      Resultado: {resultado}
+     </Text>
+
+
       <StatusBar style="auto" />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+// const styles = StyleSheet.create({
+//   container: {
+//     flex: 1,
+//     backgroundColor: '#fff',
+//     alignItems: 'center',
+//     justifyContent: 'center',
+//   },
+// });
