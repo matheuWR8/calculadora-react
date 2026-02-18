@@ -11,7 +11,7 @@ export default function App() {
   const [valor2, setValor2  ] = useState(0);
   const [resultado, setResultado] = useState(0);
 
-  function calcula() {
+  function somar() {
 
     if (valor1 == "" || valor2 == "") {
       Alert.alert("Preencha os campos.");
@@ -21,6 +21,48 @@ export default function App() {
     let v2 = Number.parseFloat(valor2.replace(',','.'));
 
     setResultado(v1+v2);
+  }
+
+  function subtrair() {
+
+    if (valor1 == "" || valor2 == "") {
+      Alert.alert("Preencha os campos.");
+      return;
+    }
+    let v1 = Number.parseFloat(valor1.replace(',','.'));
+    let v2 = Number.parseFloat(valor2.replace(',','.'));
+
+    setResultado(v1-v2);
+  }
+
+  function multiplicar() {
+
+    if (valor1 == "" || valor2 == "") {
+      Alert.alert("Preencha os campos.");
+      return;
+    }
+    let v1 = Number.parseFloat(valor1.replace(',','.'));
+    let v2 = Number.parseFloat(valor2.replace(',','.'));
+
+    setResultado(v1*v2);
+  }
+  
+  function dividir() {
+
+    if (valor1 == "" || valor2 == "") {
+      Alert.alert("Preencha os campos.");
+      return;
+    }
+
+    let v1 = Number.parseFloat(valor1.replace(',','.'));
+    let v2 = Number.parseFloat(valor2.replace(',','.'));
+
+    if (v2 == 0) {
+      Alert.alert("Não se pode dividir por zero.");
+      return;
+    }
+
+    setResultado(v1/v2);
   }
 
   return (
@@ -45,25 +87,28 @@ export default function App() {
 
      <TouchableOpacity 
       style={styles.botao}
-      onPress={calcula}
+      onPress={somar}
      >
       <Text status={styles.textoBotao}>Somar ➕</Text>
      </TouchableOpacity>
+
      <TouchableOpacity 
       style={styles.botao}
-      onPress={calcula}
+      onPress={subtrair}
      >
       <Text status={styles.textoBotao}>Subtrair</Text>
      </TouchableOpacity>
+     
      <TouchableOpacity 
       style={styles.botao}
-      onPress={calcula}
+      onPress={multiplicar}
      >
       <Text status={styles.textoBotao}>Multiplicar</Text>
      </TouchableOpacity>
+     
      <TouchableOpacity 
       style={styles.botao}
-      onPress={calcula}
+      onPress={dividir}
      >
       <Text status={styles.textoBotao}>Dividir</Text>
      </TouchableOpacity>
