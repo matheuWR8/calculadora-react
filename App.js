@@ -8,7 +8,7 @@ import iconeCalculadora from './assets/calculadora.png';
 
 export default function App() {
   const [valor1, setValor1] = useState(0);
-  const [valor2, setValor2  ] = useState(0);
+  const [valor2, setValor2] = useState(0);
   const [resultado, setResultado] = useState(0);
 
   function somar() {
@@ -17,10 +17,10 @@ export default function App() {
       Alert.alert("Preencha os campos.");
       return;
     }
-    let v1 = Number.parseFloat(valor1.replace(',','.'));
-    let v2 = Number.parseFloat(valor2.replace(',','.'));
+    let v1 = Number.parseFloat(valor1.replace(',', '.'));
+    let v2 = Number.parseFloat(valor2.replace(',', '.'));
 
-    setResultado(v1+v2);
+    setResultado(v1 + v2);
   }
 
   function subtrair() {
@@ -29,10 +29,10 @@ export default function App() {
       Alert.alert("Preencha os campos.");
       return;
     }
-    let v1 = Number.parseFloat(valor1.replace(',','.'));
-    let v2 = Number.parseFloat(valor2.replace(',','.'));
+    let v1 = Number.parseFloat(valor1.replace(',', '.'));
+    let v2 = Number.parseFloat(valor2.replace(',', '.'));
 
-    setResultado(v1-v2);
+    setResultado(v1 - v2);
   }
 
   function multiplicar() {
@@ -41,12 +41,12 @@ export default function App() {
       Alert.alert("Preencha os campos.");
       return;
     }
-    let v1 = Number.parseFloat(valor1.replace(',','.'));
-    let v2 = Number.parseFloat(valor2.replace(',','.'));
+    let v1 = Number.parseFloat(valor1.replace(',', '.'));
+    let v2 = Number.parseFloat(valor2.replace(',', '.'));
 
-    setResultado(v1*v2);
+    setResultado(v1 * v2);
   }
-  
+
   function dividir() {
 
     if (valor1 == "" || valor2 == "") {
@@ -54,21 +54,40 @@ export default function App() {
       return;
     }
 
-    let v1 = Number.parseFloat(valor1.replace(',','.'));
-    let v2 = Number.parseFloat(valor2.replace(',','.'));
+    let v1 = Number.parseFloat(valor1.replace(',', '.'));
+    let v2 = Number.parseFloat(valor2.replace(',', '.'));
 
     if (v2 == 0) {
       Alert.alert("Não se pode dividir por zero.");
       return;
     }
 
-    setResultado(v1/v2);
+    setResultado(v1 / v2);
+  }
+
+  
+  function potenciacao() {
+
+    if (valor1 == "" || valor2 == "") {
+      Alert.alert("Preencha os campos.");
+      return;
+    }
+
+    let v1 = Number.parseFloat(valor1.replace(',', '.'));
+    let v2 = Number.parseFloat(valor2.replace(',', '.'));
+
+    if (v2 == 0) {
+      Alert.alert("Não se pode dividir por zero.");
+      return;
+    }
+
+    setResultado(v1 ** v2);
   }
 
   return (
     <View style={styles.container}>
 
-      <Image source={iconeCalculadora} style={styles.imagem}/>
+      <Image source={iconeCalculadora} style={styles.imagem} />
 
       <Text style={styles.titulo}>ULTRA CALCULADORA 2000!!!!!</Text>
 
@@ -85,37 +104,44 @@ export default function App() {
         style={styles.caixaTexto}
       />
 
-     <TouchableOpacity 
-      style={styles.botao}
-      onPress={somar}
-     >
-      <Text status={styles.textoBotao}>Somar ➕</Text>
-     </TouchableOpacity>
+      <TouchableOpacity
+        style={styles.botao}
+        onPress={somar}
+      >
+        <Text status={styles.textoBotao}>Somar ➕</Text>
+      </TouchableOpacity>
 
-     <TouchableOpacity 
-      style={styles.botao}
-      onPress={subtrair}
-     >
-      <Text status={styles.textoBotao}>Subtrair</Text>
-     </TouchableOpacity>
-     
-     <TouchableOpacity 
-      style={styles.botao}
-      onPress={multiplicar}
-     >
-      <Text status={styles.textoBotao}>Multiplicar</Text>
-     </TouchableOpacity>
-     
-     <TouchableOpacity 
-      style={styles.botao}
-      onPress={dividir}
-     >
-      <Text status={styles.textoBotao}>Dividir</Text>
-     </TouchableOpacity>
+      <TouchableOpacity
+        style={styles.botao}
+        onPress={subtrair}
+      >
+        <Text status={styles.textoBotao}>Subtrair ➖</Text>
+      </TouchableOpacity>
 
-     <Text style={styles.resultado}>
-      Resultado: {resultado}
-     </Text>
+      <TouchableOpacity
+        style={styles.botao}
+        onPress={multiplicar}
+      >
+        <Text status={styles.textoBotao}>Multiplicar ✖️</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.botao}
+        onPress={dividir}
+      >
+        <Text status={styles.textoBotao}>Dividir ➗</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.botao}
+        onPress={potenciacao}
+      >
+        <Text status={styles.textoBotao}>Potenciação ^</Text>
+      </TouchableOpacity>
+
+      <Text style={styles.resultado}>
+        Resultado: {resultado}
+      </Text>
 
 
       <StatusBar style="auto" />
@@ -123,11 +149,3 @@ export default function App() {
   );
 }
 
-// const styles = StyleSheet.create({
-//   container: {
-//     flex: 1,
-//     backgroundColor: '#fff',
-//     alignItems: 'center',
-//     justifyContent: 'center',
-//   },
-// });
