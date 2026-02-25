@@ -3,8 +3,9 @@ import { cacheSignal, useState } from 'react';
 import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View, Image } from 'react-native';
 import styles from './style';
 import iconeCalculadora from './assets/calculadora.png';
-
-
+import Entypo from '@expo/vector-icons/Entypo';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 
 export default function App() {
   const [valor1, setValor1] = useState(0);
@@ -98,7 +99,7 @@ export default function App() {
         keyboardType='decimal-pad'
       />
 
-      <Text style={[styles.labelCampo, styles.complementoCampo2]}>Valor 2</Text>
+      <Text style={[styles.labelCampo]}>Valor 2</Text>
       <TextInput
         onChangeText={setValor2}
         style={styles.caixaTexto}
@@ -108,35 +109,35 @@ export default function App() {
         style={styles.botao}
         onPress={somar}
       >
-        <Text status={styles.textoBotao}>Somar ➕</Text>
+        <Text status={styles.textoBotao}>Somar <FontAwesome name="plus-square" style={styles.icone}/></Text>
       </TouchableOpacity>
 
       <TouchableOpacity
         style={styles.botao}
         onPress={subtrair}
       >
-        <Text status={styles.textoBotao}>Subtrair ➖</Text>
+        <Text status={styles.textoBotao}>Subtrair <FontAwesome name="minus-square" style={styles.icone}/></Text>
       </TouchableOpacity>
 
       <TouchableOpacity
         style={styles.botao}
         onPress={multiplicar}
       >
-        <Text status={styles.textoBotao}>Multiplicar ✖️</Text>
+        <Text status={styles.textoBotao}>Multiplicar <Entypo name="squared-cross" style={styles.icone} /></Text>
       </TouchableOpacity>
 
       <TouchableOpacity
         style={styles.botao}
         onPress={dividir}
       >
-        <Text status={styles.textoBotao}>Dividir ➗</Text>
+        <Text status={styles.textoBotao}>Dividir <MaterialCommunityIcons name="division-box" style={styles.icone}/></Text>
       </TouchableOpacity>
 
       <TouchableOpacity
         style={styles.botao}
         onPress={potenciacao}
       >
-        <Text status={styles.textoBotao}>Potenciação ^</Text>
+        <Text status={styles.textoBotao}>Potenciação <MaterialCommunityIcons name="exponent-box" style={styles.icone}/></Text>
       </TouchableOpacity>
 
       <Text style={styles.resultado}>

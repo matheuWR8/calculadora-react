@@ -51,6 +51,9 @@ const styles = StyleSheet.create({
     width: 140,
     height: 140,
     resizeMode: 'center', 
+  },
+  icone: {
+    fontSize: 25,
   }
 });
 
