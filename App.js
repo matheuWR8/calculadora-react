@@ -6,6 +6,7 @@ import iconeCalculadora from './assets/calculadora.png';
 import Entypo from '@expo/vector-icons/Entypo';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
+import AntDesign from '@expo/vector-icons/AntDesign';
 
 export default function App() {
   const [valor1, setValor1] = useState(0);
@@ -80,6 +81,12 @@ export default function App() {
     setResultado(v1 ** v2);
   }
 
+  function limparCampos() {
+    setValor1(0);
+    setValor2(0);
+    setResultado(0)
+  }
+
   return (
     <View style={styles.container}>
 
@@ -92,12 +99,15 @@ export default function App() {
         onChangeText={setValor1}
         style={styles.caixaTexto}
         keyboardType='decimal-pad'
+        value={valor1}
       />
 
       <Text style={[styles.labelCampo]}>Valor 2</Text>
       <TextInput
         onChangeText={setValor2}
         style={styles.caixaTexto}
+        keyboardType='decimal-pad'
+        value={valor2}
       />
 
       <TouchableOpacity
@@ -133,6 +143,13 @@ export default function App() {
         onPress={potenciacao}
       >
         <Text status={styles.textoBotao}>Potenciação <MaterialCommunityIcons name="exponent-box" style={styles.icone}/></Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.botao}
+        onPress={limparCampos}
+      >
+        <Text status={styles.textoBotao}>Limpar campos <AntDesign name="clear" style={styles.icone} /></Text>
       </TouchableOpacity>
 
       <Text style={styles.resultado}>
