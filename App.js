@@ -58,11 +58,6 @@ export default function App() {
     let v1 = Number.parseFloat(valor1.replace(',', '.'));
     let v2 = Number.parseFloat(valor2.replace(',', '.'));
 
-    if (v2 == 0) {
-      Alert.alert("Não se pode dividir por zero.");
-      return;
-    }
-
     setResultado(v1 / v2);
   }
 
